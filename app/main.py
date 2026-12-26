@@ -1,4 +1,4 @@
-from fastapi import FastAPI,Depends,HTTPException
+from fastapi import FastAPI,Depends,HTTPException\nfrom fastapi.responses import FileResponse\nfrom pathlib import Path
 from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 from pydantic import BaseModel,Field
 from sqlalchemy import text
@@ -8,7 +8,7 @@ from uuid import uuid4
 from .db import get_db
 from .security import verify_password,hash_password,make_token,decode_token
 from .config import settings
-app=FastAPI(title='CRP Order API',version='2.0.0',description='CRP Order backend API')
+app=FastAPI(title='CRP Order API',version='2.0.0',description='CRP Order backend API')\nWEB_DIR=Path(__file__).resolve().parent.parent / 'web'\n@app.get('/',include_in_schema=False)\ndef web_home(): return FileResponse(WEB_DIR / 'index.html')\n@app.get('/manifest.json',include_in_schema=False)\ndef web_manifest(): return FileResponse(WEB_DIR / 'manifest.json',media_type='application/manifest+json')\n@app.get('/sw.js',include_in_schema=False)\ndef web_worker(): return FileResponse(WEB_DIR / 'sw.js',media_type='application/javascript')
 bearer=HTTPBearer(auto_error=False)
 ROLES={'ADMIN','RSM','DSM','PSO','DEPOT','UNASSIGNED'}
 def current_user(c:HTTPAuthorizationCredentials=Depends(bearer)):
